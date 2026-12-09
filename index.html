@@ -92,6 +92,22 @@ section.in .cd b{animation:floaty2 3.8s 1.6s ease-in-out infinite}
 .name,.last,.fname,.place,.lead{line-height:1.15}
 @media (prefers-reduced-motion:reduce){.name,.last,.fname,.place,.lead{animation:none!important}}
 </style>
+<style>
+/* Ambiente animado distinto en cada pantalla */
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fx i{position:absolute;display:block;font-style:normal;line-height:1}
+section:not(.in) .fx i{animation-play-state:paused}
+@keyframes rise{0%{transform:translate(0,0) rotate(0);opacity:0}12%{opacity:var(--o,.8)}85%{opacity:var(--o,.8)}100%{transform:translate(var(--dx,20px),-105svh) rotate(var(--r,0deg));opacity:0}}
+@keyframes twinkle{0%,100%{transform:scale(.4) rotate(0);opacity:.15}50%{transform:scale(1) rotate(45deg);opacity:var(--o,.9)}}
+@keyframes drift{0%{transform:translate(0,0);opacity:.2}25%{transform:translate(var(--dx),calc(var(--dy) * -1));opacity:var(--o,.9)}50%{transform:translate(calc(var(--dx) * 1.6),0);opacity:.3}75%{transform:translate(calc(var(--dx) * .6),var(--dy));opacity:var(--o,.9)}100%{transform:translate(0,0);opacity:.2}}
+@keyframes ribbon{0%{transform:translate(0,-10vh) rotate(0) scaleX(1);opacity:0}10%{opacity:.9}100%{transform:translate(var(--dx,30px),110svh) rotate(var(--r,540deg)) scaleX(.4);opacity:.9}}
+.fx-spark i{color:var(--gold);bottom:-20px;animation:rise linear infinite}
+.fx-heart i{color:var(--gold);bottom:-24px;animation:rise ease-in-out infinite}
+.fx-star i{color:var(--gold2);animation:twinkle ease-in-out infinite}
+.fx-fly i{width:var(--s);height:var(--s);border-radius:50%;background:#F0D58A;box-shadow:0 0 12px 4px color-mix(in srgb,#F0D58A 55%,transparent);animation:drift ease-in-out infinite}
+.fx-bub i{width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid color-mix(in srgb,var(--sky) 70%,transparent);bottom:-30px;animation:rise linear infinite}
+.fx-rib i{top:0;width:6px;height:var(--s);border-radius:3px;animation:ribbon linear infinite}
+</style>
 <nav class="dots" id="dots" aria-label="Secciones"></nav>
 
 <style>
@@ -307,6 +323,30 @@ section.in .seal{animation:stamp .6s cubic-bezier(.3,1.6,.5,1) 1.3s both}
   for (let i = 0; i < 26; i++) html += '<i style="left:' + (rnd() * 100).toFixed(1) + '%;background:' + cols[i % 4] + ';animation-duration:' + (7 + rnd() * 7).toFixed(1) + 's;animation-delay:-' + (rnd() * 14).toFixed(1) + 's"></i>';
   el('conf').innerHTML = html;
 
+
+  // Ambiente animado distinto en cada pantalla
+  {
+    let sd = 11; const rr = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+    const make = (id, cls, n, f) => {
+      const sec = el(id); if (!sec) return;
+      const box = document.createElement('div'); box.className = 'fx ' + cls; box.setAttribute('aria-hidden', 'true');
+      let html = ''; for (let i = 0; i < n; i++) html += f(i); box.innerHTML = html; sec.prepend(box);
+    };
+    const P = v => (v * 100).toFixed(1) + '%';
+    // La graduada: chispas doradas que suben
+    make('graduada', 'fx-spark', 16, () => '<i style="left:' + P(rr()) + ';font-size:' + (10 + rr() * 14).toFixed(0) + 'px;--o:' + (.35 + rr() * .45).toFixed(2) + ';--dx:' + ((rr() - .5) * 80).toFixed(0) + 'px;--r:' + (rr() * 180).toFixed(0) + 'deg;animation-duration:' + (9 + rr() * 9).toFixed(1) + 's;animation-delay:-' + (rr() * 18).toFixed(1) + 's">✦</i>');
+    // Sus padres: corazones que flotan hacia arriba
+    make('padres', 'fx-heart', 12, () => '<i style="left:' + P(rr()) + ';font-size:' + (12 + rr() * 16).toFixed(0) + 'px;--o:' + (.25 + rr() * .35).toFixed(2) + ';--dx:' + ((rr() - .5) * 60).toFixed(0) + 'px;--r:' + ((rr() - .5) * 40).toFixed(0) + 'deg;animation-duration:' + (11 + rr() * 8).toFixed(1) + 's;animation-delay:-' + (rr() * 19).toFixed(1) + 's">♥</i>');
+    // La fecha: estrellas que titilan
+    make('fecha', 'fx-star', 18, () => '<i style="left:' + P(rr() * .9 + .05) + ';top:' + P(rr() * .9 + .05) + ';font-size:' + (10 + rr() * 16).toFixed(0) + 'px;--o:' + (.4 + rr() * .5).toFixed(2) + ';animation-duration:' + (2.4 + rr() * 3).toFixed(1) + 's;animation-delay:-' + (rr() * 5).toFixed(1) + 's">✧</i>');
+    // El lugar: luciérnagas que flotan alrededor
+    make('lugar', 'fx-fly', 14, () => '<i style="left:' + P(rr()) + ';top:' + P(rr() * .85 + .05) + ';--s:' + (3 + rr() * 4).toFixed(1) + 'px;--o:' + (.5 + rr() * .5).toFixed(2) + ';--dx:' + ((rr() - .5) * 70).toFixed(0) + 'px;--dy:' + (10 + rr() * 30).toFixed(0) + 'px;animation-duration:' + (6 + rr() * 6).toFixed(1) + 's;animation-delay:-' + (rr() * 12).toFixed(1) + 's"></i>');
+    // La cuenta regresiva: burbujas que suben despacio
+    make('cuenta', 'fx-bub', 14, () => '<i style="left:' + P(rr()) + ';--s:' + (8 + rr() * 22).toFixed(0) + 'px;--o:' + (.3 + rr() * .4).toFixed(2) + ';--dx:' + ((rr() - .5) * 50).toFixed(0) + 'px;animation-duration:' + (10 + rr() * 10).toFixed(1) + 's;animation-delay:-' + (rr() * 20).toFixed(1) + 's"></i>');
+    // El cierre: cintas de colores que caen
+    const rc = ['#D4A84B', '#7FA6D9', '#B8892F', '#0F1B3D'];
+    make('final', 'fx-rib', 16, i => '<i style="left:' + P(rr()) + ';background:' + rc[i % 4] + ';--s:' + (18 + rr() * 22).toFixed(0) + 'px;--dx:' + ((rr() - .5) * 90).toFixed(0) + 'px;--r:' + (360 + rr() * 540).toFixed(0) + 'deg;animation-duration:' + (8 + rr() * 7).toFixed(1) + 's;animation-delay:-' + (rr() * 15).toFixed(1) + 's"></i>');
+  }
   // Secciones: entran animadas al llegar a la pantalla y se reinician al salir
   const secs = [...document.querySelectorAll('section')];
   secs.forEach(sec => sec.querySelectorAll('[data-a]').forEach((x, i) => x.style.setProperty('--k', i)));
