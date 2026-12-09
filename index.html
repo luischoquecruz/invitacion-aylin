@@ -25,7 +25,7 @@
    PICTURE birrete, oval photo, calendar sheet, lit convention hall and wax seal, one per section
    COLOUR navy night and ivory panels alternating, gold foil, a light-blue accent
    TYPE Cinzel for titles, Cormorant Garamond italic for names, Montserrat for small text
-   LAYOUT seven full-screen sections, content centred in a 620px column; dots on the right show where you are */
+   LAYOUT eight full-screen sections, content centred in a 620px column; dots on the right show where you are */
 :root{color-scheme:dark;--navy:#0F1B3D;--navy2:#16264f;--ivory:#F7F1E3;--ivory2:#EFE4CB;--ink:#0F1B3D;--gold:#D4A84B;--gold2:#B8892F;--sky:#7FA6D9;--soft:#F5EEDC}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:auto}
@@ -189,6 +189,32 @@ section.in .heart{animation:beat 2.4s 1.8s ease-in-out infinite}
     <p class="serif amp" data-a="z">y</p>
     <p class="pname" data-a="r">Marina Cruz Astoraique</p>
     <svg class="heart" data-a="z" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12z" fill="#D4A84B"/></svg>
+  </div>
+</section>
+
+<style>
+.rings{width:min(150px,38vw);height:auto;display:block;margin:0 auto 18px;overflow:visible}
+.rings circle{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.6,0,.3,1) .5s}
+.rings circle+circle{transition-delay:.9s}
+section.in .rings circle{stroke-dashoffset:0}
+.rings .gem{opacity:0;transform-origin:50% 50%;transform-box:fill-box;transition:opacity .5s 2s,transform .5s 2s;transform:scale(.3)}
+section.in .rings .gem{opacity:1;transform:scale(1)}
+section.in .rings{animation:swing 4s 2.4s ease-in-out infinite}
+@keyframes swing{50%{transform:rotate(-4deg) translateY(-3px)}}
+.mname{font-size:clamp(40px,10.5vw,66px);line-height:1.1;margin-top:12px}
+.mvda{font:700 clamp(18px,4.6vw,24px)/1.35 Cinzel,Georgia,serif;letter-spacing:.04em;margin-top:6px}
+</style>
+<section class="light" id="madrina" aria-label="Madrina de anillo">
+  <div class="col">
+    <svg class="rings" data-a="z" viewBox="0 0 150 110" aria-hidden="true">
+      <circle pathLength="1" cx="55" cy="68" r="34" fill="none" stroke="#C9973A" stroke-width="7"/>
+      <circle pathLength="1" cx="95" cy="68" r="34" fill="none" stroke="#D4A84B" stroke-width="7"/>
+      <path class="gem" d="M95 18 l10 10 -10 12 -10 -12z" fill="#7FA6DB" stroke="#fff" stroke-width="1.5"/>
+    </svg>
+    <p class="kick" data-a="up">Mi madrina de anillo</p>
+    <div class="orn" data-a="line" aria-hidden="true"><i></i><b></b><i></i></div>
+    <p class="serif mname" data-a="r">Gertrudis Astoraique</p>
+    <p class="mvda" data-a="l">Vda. de Cruz</p>
   </div>
 </section>
 
@@ -399,6 +425,7 @@ section.in .seal{animation:stamp .6s cubic-bezier(.3,1.6,.5,1) 1.3s both}
     // Sus padres: corazones que flotan hacia arriba
     make('padres', 'fx-heart', 12, () => '<i style="left:' + P(rr()) + ';font-size:' + (12 + rr() * 16).toFixed(0) + 'px;--o:' + (.25 + rr() * .35).toFixed(2) + ';--dx:' + ((rr() - .5) * 60).toFixed(0) + 'px;--r:' + ((rr() - .5) * 40).toFixed(0) + 'deg;animation-duration:' + (11 + rr() * 8).toFixed(1) + 's;animation-delay:-' + (rr() * 19).toFixed(1) + 's">♥</i>');
     // La fecha: estrellas que titilan
+    make('madrina', 'fx-star', 14, () => '<i style="left:' + P(rr() < .5 ? .04 + rr() * .2 : .76 + rr() * .2) + ';top:' + P(rr() * .9 + .05) + ';font-size:' + (12 + rr() * 14).toFixed(0) + 'px;--o:' + (.3 + rr() * .4).toFixed(2) + ';animation-duration:' + (3 + rr() * 3).toFixed(1) + 's;animation-delay:-' + (rr() * 6).toFixed(1) + 's">✿</i>');
     make('fecha', 'fx-star', 18, () => '<i style="left:' + P(rr() * .9 + .05) + ';top:' + P(rr() * .9 + .05) + ';font-size:' + (10 + rr() * 16).toFixed(0) + 'px;--o:' + (.4 + rr() * .5).toFixed(2) + ';animation-duration:' + (2.4 + rr() * 3).toFixed(1) + 's;animation-delay:-' + (rr() * 5).toFixed(1) + 's">✧</i>');
     // El lugar: luciérnagas que flotan alrededor
     make('lugar', 'fx-fly', 14, () => '<i style="left:' + P(rr()) + ';top:' + P(rr() * .85 + .05) + ';--s:' + (3 + rr() * 4).toFixed(1) + 'px;--o:' + (.5 + rr() * .5).toFixed(2) + ';--dx:' + ((rr() - .5) * 70).toFixed(0) + 'px;--dy:' + (10 + rr() * 30).toFixed(0) + 'px;animation-duration:' + (6 + rr() * 6).toFixed(1) + 's;animation-delay:-' + (rr() * 12).toFixed(1) + 's"></i>');
@@ -476,6 +503,22 @@ section.in .seal{animation:stamp .6s cubic-bezier(.3,1.6,.5,1) 1.3s both}
     clearTimeout(timer); timer = setTimeout(settle, 160);
   }, { passive: true });
   btns.forEach(b => b.addEventListener('click', () => glide(secs[+b.dataset.i].offsetTop)));
+  // Pase automático: cada cierto tiempo baja a la siguiente hoja.
+  // Si la persona toca, desliza o usa el teclado, se detiene y retoma tras un rato sin tocar. Se detiene en la última hoja.
+  {
+    const STAY = 7000, IDLE = 12000;
+    let adv = 0;
+    const next = () => {
+      if (anim || window.__touching) { adv = setTimeout(next, 600); return; }
+      const i = curIndex();
+      if (i >= secs.length - 1) return;
+      glide(secs[i + 1].offsetTop);
+      adv = setTimeout(next, STAY + DUR);
+    };
+    const hold = () => { clearTimeout(adv); adv = setTimeout(next, IDLE); };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(ev => addEventListener(ev, hold, { passive: true }));
+    adv = setTimeout(next, STAY);
+  }
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) secs.forEach(x => x.classList.add('in'));
   else {
@@ -520,7 +563,7 @@ section.in .seal{animation:stamp .6s cubic-bezier(.3,1.6,.5,1) 1.3s both}
     r.hidden = false;
   }
 
-  // Música de fondo original, formal y elegante: piano y cuerdas suaves (se genera en el navegador; empieza al tocar el botón)
+  // Música de fondo original, formal y elegante: piano y cuerdas suaves (se genera en el navegador; arranca sola al abrir o con el primer toque)
   {
     const btn = el('music'), lbl = el('mlbl');
     let ac = null, out = null, rev = null, timer = 0, nextT = 0, step = 0, on = false;
@@ -561,18 +604,38 @@ section.in .seal{animation:stamp .6s cubic-bezier(.3,1.6,.5,1) 1.3s both}
         nextT += E; step++;
       }
     };
-    btn.addEventListener('click', async () => {
+    let userOff = false;
+    const ensure = () => { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); rev = makeReverb(); } };
+    const setOn = async want => {
       try {
-        if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); rev = makeReverb(); }
+        ensure();
         if (ac.state === 'suspended') await ac.resume();
-        on = !on;
+        if (ac.state !== 'running') return false;
+        if (want === on) return true;
+        on = want;
         const t = ac.currentTime;
         out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(out.gain.value, t);
-        if (on) { nextT = t + .15; step = 0; tick(); clearInterval(timer); timer = setInterval(tick, 120); out.gain.linearRampToValueAtTime(.85, t + 1.5); }
+        if (on) { nextT = t + .15; step = 0; tick(); clearInterval(timer); timer = setInterval(tick, 120); out.gain.linearRampToValueAtTime(.85, t + 2); }
         else { out.gain.linearRampToValueAtTime(0, t + .8); setTimeout(() => { if (!on) clearInterval(timer); }, 900); }
         btn.setAttribute('aria-pressed', on); lbl.textContent = on ? 'Pausar' : 'Música';
-      } catch (e) { lbl.textContent = 'Sin audio'; }
-    });
+        return true;
+      } catch (e) { lbl.textContent = 'Sin audio'; return false; }
+    };
+    btn.addEventListener('click', () => { userOff = on; setOn(!on); });
+    // Reproducción automática: se intenta al abrir; si el navegador la bloquea,
+    // empieza sola con el primer toque, clic o tecla en cualquier parte de la página.
+    const evs = ['pointerdown', 'touchend', 'keydown', 'click'];
+    const auto = e => {
+      if (e && btn.contains(e.target)) { evs.forEach(n => removeEventListener(n, auto, true)); return; }
+      if (userOff || on) { evs.forEach(n => removeEventListener(n, auto, true)); return; }
+      setOn(true).then(ok => { if (ok) evs.forEach(n => removeEventListener(n, auto, true)); });
+    };
+    evs.forEach(n => addEventListener(n, auto, { capture: true, passive: true }));
+    try {
+      ensure();
+      if (ac.state === 'running') setOn(true);
+      else ac.resume().then(() => { if (ac.state === 'running' && !userOff) setOn(true); }).catch(() => {});
+    } catch (e) {}
   }
 
   // Copiar los datos
