@@ -20,8 +20,8 @@
 html{scroll-behavior:auto}
 html,body{margin:0}
 body{background:var(--navy);color:var(--soft);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
-section{position:relative;height:100vh;height:100svh;display:grid;place-items:center;padding:56px max(6vw,30px);overflow:hidden;text-align:center}
-.col{width:min(620px,100%);position:relative;z-index:1;transform:scale(var(--fit,1));transform-origin:50% 50%}
+section{position:relative;height:100vh;height:100svh;display:block;padding:56px max(6vw,30px);overflow:hidden;text-align:center}
+.col{position:absolute;left:50%;top:50%;width:min(620px,calc(100% - 2 * max(6vw,30px)));z-index:1;transform:translate(-50%,-50%) scale(var(--fit,1));transform-origin:50% 50%}
 .dark{background:radial-gradient(80% 55% at 50% 0%,#1d3166,transparent 70%),var(--navy);color:var(--soft)}
 .light{background:radial-gradient(120% 90% at 50% 30%,var(--ivory) 60%,var(--ivory2));color:var(--ink)}
 .light::before{content:"";position:absolute;inset:16px;border:2px solid var(--gold);border-radius:8px;pointer-events:none}
