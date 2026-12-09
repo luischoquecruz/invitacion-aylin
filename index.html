@@ -31,7 +31,7 @@
 html{scroll-behavior:auto}
 html,body{margin:0}
 body{background:var(--navy);color:var(--soft);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
-section{position:relative;height:100vh;height:100svh;display:block;padding:56px max(6vw,30px) 84px;overflow:hidden;text-align:center}
+section{position:relative;height:100vh;height:100svh;height:var(--h,100svh);display:block;padding:56px max(6vw,30px) 84px;overflow:hidden;text-align:center}
 .col{position:absolute;left:50%;top:calc(50% - 14px);width:min(620px,calc(100% - 2 * max(6vw,30px)));z-index:1;transform:translate(-50%,-50%) scale(var(--fit,1));transform-origin:50% 50%}
 .dark{background:radial-gradient(80% 55% at 50% 0%,#1d3166,transparent 70%),var(--navy);color:var(--soft)}
 .light{background:radial-gradient(120% 90% at 50% 30%,var(--ivory) 60%,var(--ivory2));color:var(--ink)}
@@ -359,7 +359,24 @@ section.in .seal{animation:stamp .6s cubic-bezier(.3,1.6,.5,1) 1.3s both}
     const need = col.scrollHeight;
     col.style.setProperty('--fit', need > avail ? Math.max(0.55, avail / need).toFixed(3) : 1);
   });
-  fit(); addEventListener('resize', fit);
+  // Alto de cada hoja = alto real de la pantalla del celular (cambia si aparece o se oculta la barra del navegador)
+  const setH = () => document.documentElement.style.setProperty('--h', Math.round(window.innerHeight) + 'px');
+  let curSec = 0, rz = 0;
+  const curIndex = () => { let c = 0; secs.forEach((s, i) => { if (s.offsetTop <= scrollY + innerHeight / 2) c = i; }); return c; };
+  setH(); fit();
+  const onResize = () => {
+    clearTimeout(rz);
+    rz = setTimeout(function go() {
+      if (window.__touching) { rz = setTimeout(go, 150); return; }
+      curSec = curIndex(); setH(); fit();
+      scrollTo(0, secs[curSec].offsetTop);
+    }, 120);
+  };
+  addEventListener('resize', onResize);
+  if (window.visualViewport) visualViewport.addEventListener('resize', onResize);
+  addEventListener('orientationchange', onResize);
+  addEventListener('touchstart', () => { window.__touching = true; }, { passive: true });
+  addEventListener('touchend', () => { window.__touching = false; }, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   addEventListener('load', fit);
   const dots = el('dots');
