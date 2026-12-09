@@ -57,6 +57,27 @@ html.js section.in [data-a]{opacity:1;transform:none}
 </style>
 </head>
 <body>
+<style>
+/* Portada de apertura: un toque abre la invitación, enciende la música y arranca el pase automático (los celulares exigen ese toque para el sonido) */
+.open{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(80% 60% at 50% 30%,#1d3166,transparent 70%),var(--navy);color:var(--soft);cursor:pointer;transition:opacity .9s ease,visibility .9s,transform .9s ease;-webkit-tap-highlight-color:transparent}
+.open.gone{opacity:0;visibility:hidden;transform:scale(1.06);pointer-events:none}
+.open .oseal{width:118px;height:118px;margin:0 auto 26px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f0d58a,var(--gold) 55%,var(--gold2));box-shadow:0 0 0 8px color-mix(in srgb,var(--gold) 22%,transparent),0 16px 34px rgba(0,0,0,.4);font:700 54px/1 "Cormorant Garamond",Georgia,serif;font-style:italic;color:var(--navy);animation:sealp 2.2s ease-in-out infinite}
+@keyframes sealp{50%{transform:scale(1.06);box-shadow:0 0 0 16px color-mix(in srgb,var(--gold) 10%,transparent),0 16px 34px rgba(0,0,0,.4)}}
+.open .k{font:700 13px Montserrat,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.open .n{font:700 italic clamp(40px,11vw,68px)/1.1 "Cormorant Garamond",Georgia,serif;margin:10px 0 30px}
+.open .go{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 30px;border-radius:999px;border:0;background:var(--gold);color:var(--navy);font:700 17px Montserrat,sans-serif;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.open .go:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
+.open .hint{margin-top:16px;font-size:13px;opacity:.7}
+</style>
+<div class="open" id="open" role="dialog" aria-label="Abrir la invitación">
+  <div>
+    <div class="oseal" aria-hidden="true">A</div>
+    <p class="k">Invitación de graduación</p>
+    <p class="n">Aylin Gabriela</p>
+    <button class="go" id="go" type="button"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Abrir invitación</button>
+    <p class="hint">Con música 🎶</p>
+  </div>
+</div>
 
 <style>
 .dots{position:fixed;right:max(10px,1.4vw);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:12px}
@@ -465,6 +486,7 @@ section.in .seal{animation:stamp .6s cubic-bezier(.3,1.6,.5,1) 1.3s both}
   addEventListener('orientationchange', onResize);
   addEventListener('touchstart', () => { window.__touching = true; }, { passive: true });
   addEventListener('touchend', () => { window.__touching = false; }, { passive: true });
+  addEventListener('touchcancel', () => { window.__touching = false; }, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   addEventListener('load', fit);
   const dots = el('dots');
@@ -517,7 +539,7 @@ section.in .seal{animation:stamp .6s cubic-bezier(.3,1.6,.5,1) 1.3s both}
     };
     const hold = () => { clearTimeout(adv); adv = setTimeout(next, IDLE); };
     ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(ev => addEventListener(ev, hold, { passive: true }));
-    adv = setTimeout(next, STAY);
+    window.__autoStart = () => { clearTimeout(adv); adv = setTimeout(next, STAY); };
   }
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) secs.forEach(x => x.classList.add('in'));
@@ -604,7 +626,17 @@ section.in .seal{animation:stamp .6s cubic-bezier(.3,1.6,.5,1) 1.3s both}
         nextT += E; step++;
       }
     };
-    let userOff = false;
+    let userOff = false, unlocked = false;
+    // En iPhone: sonar aunque el interruptor de silencio esté activado, y desbloquear el audio dentro del mismo toque
+    const unlock = () => {
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+      try { ensure(); if (ac.state !== 'running') ac.resume(); } catch (e) {}
+      if (unlocked) return; unlocked = true;
+      try {
+        const a = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');
+        a.setAttribute('playsinline', ''); a.play().catch(() => {});
+      } catch (e) {}
+    };
     const ensure = () => { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); rev = makeReverb(); } };
     const setOn = async want => {
       try {
@@ -621,11 +653,14 @@ section.in .seal{animation:stamp .6s cubic-bezier(.3,1.6,.5,1) 1.3s both}
         return true;
       } catch (e) { lbl.textContent = 'Sin audio'; return false; }
     };
-    btn.addEventListener('click', () => { userOff = on; setOn(!on); });
+    btn.addEventListener('click', () => { unlock(); userOff = on; setOn(!on); });
+    window.__musicStart = () => { unlock(); if (!userOff) setOn(true); };
     // Reproducción automática: se intenta al abrir; si el navegador la bloquea,
     // empieza sola con el primer toque, clic o tecla en cualquier parte de la página.
     const evs = ['pointerdown', 'touchend', 'keydown', 'click'];
     const auto = e => {
+      if (e && (btn.contains(e.target) || e.target.closest && e.target.closest('#open'))) return;
+      unlock();
       if (e && btn.contains(e.target)) { evs.forEach(n => removeEventListener(n, auto, true)); return; }
       if (userOff || on) { evs.forEach(n => removeEventListener(n, auto, true)); return; }
       setOn(true).then(ok => { if (ok) evs.forEach(n => removeEventListener(n, auto, true)); });
@@ -636,6 +671,22 @@ section.in .seal{animation:stamp .6s cubic-bezier(.3,1.6,.5,1) 1.3s both}
       if (ac.state === 'running') setOn(true);
       else ac.resume().then(() => { if (ac.state === 'running' && !userOff) setOn(true); }).catch(() => {});
     } catch (e) {}
+  }
+
+  // Abrir la invitación
+  {
+    const ov = el('open'), port = el('portada');
+    document.documentElement.style.overflow = 'hidden';
+    const openIt = () => {
+      if (ov.classList.contains('gone')) return;
+      if (window.__musicStart) window.__musicStart();
+      ov.classList.add('gone'); document.documentElement.style.overflow = '';
+      scrollTo(0, 0);
+      port.classList.remove('in'); requestAnimationFrame(() => requestAnimationFrame(() => port.classList.add('in')));
+      if (window.__autoStart) window.__autoStart();
+      setTimeout(() => ov.remove(), 1000);
+    };
+    ov.addEventListener('click', openIt);
   }
 
   // Copiar los datos
