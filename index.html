@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Invitación de Aylin</title>
 <meta name="claude:search" content="Invitación digital de graduación dividida en secciones de pantalla completa que aparecen animadas al desplazarse: portada, la graduada con su foto, sus padres, la fecha, el lugar, una cuenta regresiva y el cierre. Colores azul noche, marfil y oro, con birrete, sello de lacre y confeti. Es como una tarjeta de invitación impresa convertida en página web.">
-<meta name="description" content="Le invitamos a la graduación de Aylin Gabriela Figueroa Cruz · Lunes 14 de diciembre de 2026, 2:00 p. m. · Centro Internacional de Convenciones y Cultura.">
+<meta name="description" content="Le invitamos a la graduación de Aylin Gabriela Figueroa Cruz · Lunes 14 de diciembre de 2026, 2 pm · Centro Internacional de Convenciones y Cultura.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://graduacion-aylin.vercel.app/">
 <meta property="og:title" content="Graduación de Aylin Gabriela Figueroa Cruz">
-<meta property="og:description" content="Lunes 14 de diciembre de 2026, 2:00 p. m. · Centro Internacional de Convenciones y Cultura. ¡Acompáñenos a celebrar!">
+<meta property="og:description" content="Lunes 14 de diciembre de 2026, 2 pm · Centro Internacional de Convenciones y Cultura. ¡Acompáñenos a celebrar!">
 <meta property="og:image" content="https://graduacion-aylin.vercel.app/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -108,6 +108,20 @@ section:not(.in) .fx i{animation-play-state:paused}
 .fx-bub i{width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid color-mix(in srgb,var(--sky) 70%,transparent);bottom:-30px;animation:rise linear infinite}
 .fx-rib i{top:0;width:6px;height:var(--s);border-radius:3px;animation:ribbon linear infinite}
 </style>
+<style>
+/* Foco de luz que sigue al mouse (o al dedo) */
+.spot{position:fixed;inset:0;pointer-events:none;z-index:15;opacity:0;transition:opacity .5s;background:radial-gradient(circle 200px at var(--sx,50%) var(--sy,50%),rgba(255,240,190,.22) 0%,rgba(255,240,190,.07) 45%,rgba(10,18,40,.18) 80%,rgba(10,18,40,.18) 100%)}
+.spot.on{opacity:1}
+.spot::after{content:"";position:absolute;left:var(--sx,50%);top:var(--sy,50%);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:radial-gradient(circle,#FFF3C4,rgba(240,213,138,.0) 70%)}
+@media (hover:none){.spot{background:radial-gradient(circle 130px at var(--sx,50%) var(--sy,50%),rgba(255,240,190,.25),rgba(255,240,190,.06) 50%,transparent 75%)}}
+</style>
+<div class="spot" id="spot" aria-hidden="true"></div>
+<style>
+/* Bordes floreados tipo marca de agua en las hojas claras */
+.flor{position:absolute;width:min(58vw,240px);height:auto;pointer-events:none;z-index:0;opacity:.26;color:var(--gold2)}
+.sprig{position:absolute;width:min(10vw,40px);height:auto;pointer-events:none;z-index:0;opacity:.26;color:var(--gold2)}
+.flor .f,.sprig .f{fill:currentColor;stroke:none}
+</style>
 <nav class="dots" id="dots" aria-label="Secciones"></nav>
 
 <style>
@@ -198,7 +212,7 @@ section.in .ring path{stroke-dashoffset:0}
       <div class="wd">Lunes</div>
       <svg class="ring" viewBox="0 0 360 260" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M220 40 C110 10 50 90 70 160 C90 230 260 240 300 160 C335 90 290 40 190 46" fill="none" stroke="#D4A84B" stroke-width="7" stroke-linecap="round"/></svg>
     </div>
-    <p class="time" data-a="z">2:00 p.&nbsp;m.</p>
+    <p class="time" data-a="z">2 pm</p>
     <p class="year" data-a="up">Lunes 14 de diciembre de 2026</p>
   </div>
 </section>
@@ -265,7 +279,7 @@ section.in .seal{animation:stamp .6s cubic-bezier(.3,1.6,.5,1) 1.3s both}
     <p class="serif call" data-a="up">¡Acompáñenos a celebrar!</p>
     <p class="serif fname" data-a="z">Aylin</p>
     <div class="orn" data-a="line" aria-hidden="true"><i></i><b></b><i></i></div>
-    <p class="sum" data-a="up">Lunes 14 de diciembre de 2026 · <span style="white-space:nowrap">2:00 p.&nbsp;m.</span></p>
+    <p class="sum" data-a="up">Lunes 14 de diciembre de 2026 · <span style="white-space:nowrap">2 pm</span></p>
     <p class="sum" data-a="up">Centro Internacional de Convenciones y Cultura</p>
     <svg class="seal" viewBox="-120 -120 240 240" aria-hidden="true"><path id="sealp" fill="#B8892F"/><circle r="72" fill="none" stroke="#F0D58A" stroke-width="5" opacity=".7"/><path d="M-46 -6 L0 -26 L46 -6 L0 14 Z M-26 4 V24 Q0 36 26 24 V4" fill="#F0D58A"/></svg>
     <div class="acts" data-a="up">
@@ -323,6 +337,53 @@ section.in .seal{animation:stamp .6s cubic-bezier(.3,1.6,.5,1) 1.3s both}
   for (let i = 0; i < 26; i++) html += '<i style="left:' + (rnd() * 100).toFixed(1) + '%;background:' + cols[i % 4] + ';animation-duration:' + (7 + rnd() * 7).toFixed(1) + 's;animation-delay:-' + (rnd() * 14).toFixed(1) + 's"></i>';
   el('conf').innerHTML = html;
 
+
+
+  // Foco de luz: sigue al puntero con un movimiento suave
+  {
+    const sp = el('spot'); let tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty, raf = 0, hideT = 0;
+    const loop = () => { x += (tx - x) * .18; y += (ty - y) * .18; sp.style.setProperty('--sx', x.toFixed(1) + 'px'); sp.style.setProperty('--sy', y.toFixed(1) + 'px'); raf = (Math.abs(tx - x) + Math.abs(ty - y) > .5) ? requestAnimationFrame(loop) : 0; };
+    const move = (cx, cy, touch) => { tx = cx; ty = cy; sp.classList.add('on'); if (!raf) raf = requestAnimationFrame(loop); clearTimeout(hideT); if (touch) hideT = setTimeout(() => sp.classList.remove('on'), 900); };
+    addEventListener('pointermove', e => move(e.clientX, e.clientY, e.pointerType !== 'mouse'), { passive: true });
+    addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { x = e.clientX; y = e.clientY; move(e.clientX, e.clientY, true); } }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => sp.classList.remove('on'));
+  }
+
+  // Bordes floreados (marca de agua): enredadera fina en las esquinas y ramitas a los lados
+  {
+    const flower = (x, y, r, rot) => {
+      let p = '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ')">';
+      for (let i = 0; i < 5; i++) p += '<ellipse class="f" transform="rotate(' + (i * 72) + ') translate(0 ' + (-r * .62) + ')" rx="' + (r * .42) + '" ry="' + (r * .62) + '"/>';
+      return p + '<circle r="' + (r * .3) + '" fill="#f6efe0"/><circle r="' + (r * .14) + '" class="f"/></g>';
+    };
+    const leaf = (x, y, s, rot) => '<path class="f" transform="translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + s + ')" d="M0 0 C5 -5 13 -5 18 0 C13 5 5 5 0 0Z"/>';
+    const corner =
+      '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">' +
+      // tallo superior con rizo final
+      '<path d="M24 24 C70 18 120 26 160 20 C185 16 205 26 214 36"/><path d="M160 20 C172 34 190 40 200 36"/>' +
+      '<path d="M88 22 C96 12 108 8 118 12"/>' +
+      // tallo lateral con rizo final
+      '<path d="M24 24 C18 70 26 120 20 160 C16 185 26 205 36 214"/><path d="M20 160 C34 172 40 190 36 200"/>' +
+      '<path d="M22 88 C12 96 8 108 12 118"/></g>' +
+      flower(26, 26, 16, 12) + flower(150, 21, 11, 20) + flower(21, 150, 11, -10) +
+      leaf(56, 20, .9, -15) + leaf(118, 12, .8, 20) + leaf(78, 22, .8, 165) + leaf(184, 22, .8, 15) +
+      leaf(20, 56, .9, 105) + leaf(12, 118, .8, 70) + leaf(22, 78, .8, -75) + leaf(22, 184, .8, 75) +
+      '<circle cx="214" cy="37" r="3.2" class="f"/><circle cx="36" cy="214" r="3.2" class="f"/>' +
+      '<circle cx="200" cy="36" r="2" class="f"/><circle cx="36" cy="200" r="2" class="f"/>';
+    const side =
+      '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">' +
+      '<path d="M18 4 C10 40 26 70 16 100 C8 125 20 145 16 156"/><path d="M16 100 C26 108 30 118 28 126"/></g>' +
+      flower(17, 60, 10, 0) + leaf(14, 30, .8, -100) + leaf(20, 40, .7, -60) + leaf(14, 88, .8, 110) + leaf(18, 132, .8, 80) +
+      '<circle cx="18" cy="4" r="2.6" class="f"/><circle cx="28" cy="127" r="2.2" class="f"/>';
+    document.querySelectorAll('section.light').forEach(sec => {
+      const c = t => '<svg class="flor" viewBox="0 0 230 230" style="' + t + '" aria-hidden="true">' + corner + '</svg>';
+      const s = t => '<svg class="sprig" viewBox="0 0 40 160" style="' + t + '" aria-hidden="true">' + side + '</svg>';
+      sec.insertAdjacentHTML('afterbegin',
+        c('top:4px;left:4px') + c('top:4px;right:4px;transform:scaleX(-1)') +
+        c('bottom:4px;left:4px;transform:scaleY(-1)') + c('bottom:4px;right:4px;transform:scale(-1,-1)') +
+        s('left:10px;top:50%;transform:translateY(-50%)') + s('right:10px;top:50%;transform:translateY(-50%) scaleX(-1)'));
+    });
+  }
 
   // Ambiente animado distinto en cada pantalla
   {
@@ -432,7 +493,7 @@ section.in .seal{animation:stamp .6s cubic-bezier(.3,1.6,.5,1) 1.3s both}
   };
   addEventListener('scroll', spy, { passive: true }); spy();
 
-  // Cuenta regresiva hasta el lunes 14 de diciembre de 2026, 2:00 p. m. (hora de Bolivia, UTC-4)
+  // Cuenta regresiva hasta el lunes 14 de diciembre de 2026, 2 pm (hora de Bolivia, UTC-4)
   const target = Date.UTC(2026, 11, 14, 18, 0, 0);
   const pad = n => String(n).padStart(2, '0');
   const set = (id, v) => { const b = el(id); if (b.textContent !== String(v)) { b.textContent = v; b.classList.remove('tick'); void b.offsetWidth; b.classList.add('tick'); } };
@@ -455,54 +516,67 @@ section.in .seal{animation:stamp .6s cubic-bezier(.3,1.6,.5,1) 1.3s both}
   const WHATSAPP = '';
   if (WHATSAPP) {
     const r = el('rsvp');
-    r.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('¡Hola! Confirmo mi asistencia a la graduación de Aylin el lunes 14 de diciembre a las 2:00 p. m. en el Centro Internacional de Convenciones y Cultura.');
+    r.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('¡Hola! Confirmo mi asistencia a la graduación de Aylin el lunes 14 de diciembre a las 2 pm en el Centro Internacional de Convenciones y Cultura.');
     r.hidden = false;
   }
 
-  // Música de fondo original (se genera en el navegador; empieza al tocar el botón)
+  // Música de fondo original, formal y elegante: piano y cuerdas suaves (se genera en el navegador; empieza al tocar el botón)
   {
     const btn = el('music'), lbl = el('mlbl');
-    let ac = null, out = null, timer = 0, nextT = 0, step = 0, on = false;
-    const hz = m => 440 * Math.pow(2, (m - 69) / 12), E = 60 / 76 / 2;
-    const chords = [[55, 59, 62], [54, 57, 62], [52, 55, 59], [48, 52, 55]];
-    const mel = [74, 71, 79, null, 78, 74, 71, null, 73, 69, 74, null, 78, 76, 74, null, 71, 67, 76, null, 74, 71, 67, null, 72, 76, 79, 81, 79, 76, 74, null];
-    const bell = (m, t) => {
-      [[1, .16], [2, .05], [3.01, .02]].forEach(([k, v]) => {
+    let ac = null, out = null, rev = null, timer = 0, nextT = 0, step = 0, on = false;
+    const hz = m => 440 * Math.pow(2, (m - 69) / 12), E = 60 / 66 / 2;
+    // D – Bm – G – A, luego D – F#m – G – A (8 compases de 8 corcheas)
+    const prog = [[50, 57, 62, 66, 69], [47, 54, 59, 62, 66], [43, 50, 55, 59, 62], [45, 52, 57, 61, 64], [50, 57, 62, 66, 69], [42, 49, 54, 57, 61], [43, 50, 55, 59, 62], [45, 52, 57, 61, 64]];
+    const arp = [0, 1, 2, 3, 4, 3, 2, 1];
+    const mel = [78, null, null, null, 76, null, 74, null, 74, null, null, null, 73, null, 71, null, 71, null, 74, null, 79, null, 78, null, 76, null, null, null, null, null, null, null,
+                 78, null, null, null, 81, null, 78, null, 73, null, null, null, 76, null, 73, null, 71, null, 74, null, 79, null, 81, null, 78, null, null, null, 76, null, null, null];
+    const piano = (m, t, v, d) => {
+      [[1, 1], [2, .25], [3, .08]].forEach(([k, a]) => {
         const o = ac.createOscillator(), g = ac.createGain();
-        o.type = 'sine'; o.frequency.value = hz(m) * k;
-        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + 1.6);
-        o.connect(g).connect(out); o.start(t); o.stop(t + 1.7);
+        o.type = k === 1 ? 'triangle' : 'sine'; o.frequency.value = hz(m) * k;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * a, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d / k);
+        o.connect(g); g.connect(out); g.connect(rev); o.start(t); o.stop(t + d + .05);
       });
     };
-    const pad = (ns, t, d) => ns.forEach(m => {
-      const o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
-      o.type = 'triangle'; o.frequency.value = hz(m - 12); f.type = 'lowpass'; f.frequency.value = 900;
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + .9); g.gain.linearRampToValueAtTime(0, t + d);
-      o.connect(f).connect(g).connect(out); o.start(t); o.stop(t + d + .05);
+    const strings = (ns, t, d) => ns.slice(1, 4).forEach((m, i) => {
+      [-4, 4].forEach(det => {
+        const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+        o.type = 'sawtooth'; o.frequency.value = hz(m); o.detune.value = det + i;
+        f.type = 'lowpass'; f.frequency.value = 900;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.012, t + 1.4); g.gain.setValueAtTime(.012, t + d - .8); g.gain.linearRampToValueAtTime(0, t + d + .4);
+        o.connect(f).connect(g); g.connect(out); g.connect(rev); o.start(t); o.stop(t + d + .5);
+      });
     });
+    const makeReverb = () => {
+      const len = ac.sampleRate * 2.6, buf = ac.createBuffer(2, len, ac.sampleRate);
+      for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.5); }
+      const cv = ac.createConvolver(), g = ac.createGain(); cv.buffer = buf; g.gain.value = .35; cv.connect(g).connect(out); return cv;
+    };
     const tick = () => {
       while (nextT < ac.currentTime + 0.4) {
-        const s = step % 32;
-        if (s % 8 === 0) pad(chords[(s / 8) % 4], nextT, E * 8);
-        if (mel[s]) bell(mel[s], nextT);
+        const s = step % 64, bar = Math.floor(s / 8), b = s % 8, ch = prog[bar];
+        if (b === 0) { piano(ch[0] - 12, nextT, .16, 3.2); strings(ch, nextT, E * 8); }
+        piano(ch[arp[b]], nextT, b === 0 ? .1 : .07, 2.2);
+        if (mel[s]) piano(mel[s], nextT, .12, 2.6);
         nextT += E; step++;
       }
     };
     btn.addEventListener('click', async () => {
       try {
-        if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); }
+        if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); rev = makeReverb(); }
         if (ac.state === 'suspended') await ac.resume();
         on = !on;
         const t = ac.currentTime;
         out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(out.gain.value, t);
-        if (on) { nextT = t + .1; tick(); timer = setInterval(tick, 120); out.gain.linearRampToValueAtTime(.8, t + 1.2); }
-        else { out.gain.linearRampToValueAtTime(0, t + .6); setTimeout(() => { if (!on) clearInterval(timer); }, 700); }
+        if (on) { nextT = t + .15; step = 0; tick(); clearInterval(timer); timer = setInterval(tick, 120); out.gain.linearRampToValueAtTime(.85, t + 1.5); }
+        else { out.gain.linearRampToValueAtTime(0, t + .8); setTimeout(() => { if (!on) clearInterval(timer); }, 900); }
         btn.setAttribute('aria-pressed', on); lbl.textContent = on ? 'Pausar' : 'Música';
       } catch (e) { lbl.textContent = 'Sin audio'; }
     });
   }
+
   // Copiar los datos
-  const text = 'Graduación de Aylin Gabriela Figueroa Cruz\nColegio Roberto Alvarado Daza “B” · Promoción 2026\nLunes 14 de diciembre de 2026, 2:00 p. m.\nCentro Internacional de Convenciones y Cultura · Ubicación: https://maps.app.goo.gl/BD8RE6qTJjRPNYbt9\nCon cariño, sus padres: Tomás Figueroa Mamani y Marina Cruz Astoraique';
+  const text = 'Graduación de Aylin Gabriela Figueroa Cruz\nColegio Roberto Alvarado Daza “B” · Promoción 2026\nLunes 14 de diciembre de 2026, 2 pm\nCentro Internacional de Convenciones y Cultura · Ubicación: https://maps.app.goo.gl/BD8RE6qTJjRPNYbt9\nCon cariño, sus padres: Tomás Figueroa Mamani y Marina Cruz Astoraique';
   el('copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(text); el('note').textContent = 'Datos copiados. Ya puedes pegarlos en un mensaje.'; }
     catch (e) { el('note').textContent = 'No se pudo copiar automáticamente: ' + text.replace(/\n/g, ' · '); }
