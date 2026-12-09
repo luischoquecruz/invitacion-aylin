@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Invitación de Aylin</title>
 <meta name="claude:search" content="Invitación digital de graduación dividida en secciones de pantalla completa que aparecen animadas al desplazarse: portada, la graduada con su foto, sus padres, la fecha, el lugar, una cuenta regresiva y el cierre. Colores azul noche, marfil y oro, con birrete, sello de lacre y confeti. Es como una tarjeta de invitación impresa convertida en página web.">
+<meta name="description" content="Le invitamos a la graduación de Aylin Gabriela Figueroa Cruz · Lunes 14 de diciembre de 2026, 2:00 p. m. · Centro de Convenciones.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://graduacion-aylin.vercel.app/">
+<meta property="og:title" content="Graduación de Aylin Gabriela Figueroa Cruz">
+<meta property="og:description" content="Lunes 14 de diciembre de 2026, 2:00 p. m. · Centro de Convenciones. ¡Acompáñenos a celebrar!">
+<meta property="og:image" content="https://graduacion-aylin.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_BO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F1B3D">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600;1,700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
@@ -20,8 +31,8 @@
 html{scroll-behavior:auto}
 html,body{margin:0}
 body{background:var(--navy);color:var(--soft);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
-section{position:relative;height:100vh;height:100svh;display:block;padding:56px max(6vw,30px);overflow:hidden;text-align:center}
-.col{position:absolute;left:50%;top:50%;width:min(620px,calc(100% - 2 * max(6vw,30px)));z-index:1;transform:translate(-50%,-50%) scale(var(--fit,1));transform-origin:50% 50%}
+section{position:relative;height:100vh;height:100svh;display:block;padding:56px max(6vw,30px) 84px;overflow:hidden;text-align:center}
+.col{position:absolute;left:50%;top:calc(50% - 14px);width:min(620px,calc(100% - 2 * max(6vw,30px)));z-index:1;transform:translate(-50%,-50%) scale(var(--fit,1));transform-origin:50% 50%}
 .dark{background:radial-gradient(80% 55% at 50% 0%,#1d3166,transparent 70%),var(--navy);color:var(--soft)}
 .light{background:radial-gradient(120% 90% at 50% 30%,var(--ivory) 60%,var(--ivory2));color:var(--ink)}
 .light::before{content:"";position:absolute;inset:16px;border:2px solid var(--gold);border-radius:8px;pointer-events:none}
@@ -54,6 +65,32 @@ html.js section.in [data-a]{opacity:1;transform:none}
 .dots button.on{background:var(--gold);transform:scale(1.25)}
 .dots button{transition:transform .3s,background .3s}
 .dots button:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+</style>
+<style>
+/* Letras vivas: después de aparecer, los textos siguen con movimientos suaves */
+@keyframes floaty{50%{translate:0 -6px}}
+@keyframes floaty2{50%{translate:0 5px}}
+@keyframes glint{0%{background-position:100% 0}45%,100%{background-position:0 0}}
+@keyframes soft{50%{opacity:.6}}
+.name,.last{background:linear-gradient(100deg,var(--ink) 40%,var(--gold) 50%,var(--ink) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.fname{background:linear-gradient(100deg,var(--gold2) 40%,#F0D58A 50%,var(--gold2) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.place,.lead{background:linear-gradient(100deg,var(--gold) 40%,#FFF3C4 50%,var(--gold) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+section.in .name{animation:floaty 4.2s 1.8s ease-in-out infinite,glint 5s 2s ease-in-out infinite}
+section.in .last{animation:floaty2 4.6s 2.2s ease-in-out infinite,glint 5s 2.6s ease-in-out infinite}
+section.in .fname{animation:floaty 4s 1.8s ease-in-out infinite,glint 4.5s 2s ease-in-out infinite}
+section.in .place{animation:floaty 4.4s 1.8s ease-in-out infinite,glint 5s 2.2s ease-in-out infinite}
+section.in .lead{animation:glint 5s 1.8s ease-in-out infinite}
+section.in .lead+.lead{animation:glint 5s 2.4s ease-in-out infinite}
+section.in .pname{animation:floaty 4.8s 2s ease-in-out infinite}
+section.in .pname[data-a=r]{animation:floaty2 4.8s 2.4s ease-in-out infinite}
+section.in .amp{animation:floaty 3.6s 2s ease-in-out infinite}
+section.in .school,section.in .year,section.in .sum,section.in .call,section.in .time,section.in .cdh{animation:floaty 5s 2s ease-in-out infinite}
+section.in .kick{animation:soft 3.6s 2s ease-in-out infinite}
+section.in .cd b{animation:floaty2 3.8s 1.6s ease-in-out infinite}
+/* Espacio extra para que el brillo no corte las colas de la "y", la "g" ni la inclinación de la cursiva */
+.name,.last,.fname,.place,.lead,.big{padding:.08em .14em .22em;margin:-.08em -.14em -.22em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.name,.last,.fname,.place,.lead{line-height:1.15}
+@media (prefers-reduced-motion:reduce){.name,.last,.fname,.place,.lead{animation:none!important}}
 </style>
 <nav class="dots" id="dots" aria-label="Secciones"></nav>
 
@@ -175,7 +212,7 @@ section.in .gz .b{opacity:1}
 .cd div{background:color-mix(in srgb,var(--sky) 14%,var(--navy));border:1px solid color-mix(in srgb,var(--sky) 45%,transparent);border-radius:16px;padding:18px 4px}
 .cd b{display:block;font:700 clamp(30px,8vw,56px)/1 Cinzel,Georgia,serif;color:var(--gold);font-variant-numeric:tabular-nums}
 .cd span{font-size:14px;color:color-mix(in srgb,var(--soft) 80%,transparent)}
-.cd b.tick{animation:tick .45s ease-out}
+section.in .cd b.tick,.cd b.tick{animation:tick .45s ease-out}
 @keyframes tick{from{transform:translateY(-8px);opacity:.3}}
 .cdmsg{font-size:clamp(30px,7vw,40px);color:var(--gold)}
 </style>
@@ -217,12 +254,29 @@ section.in .seal{animation:stamp .6s cubic-bezier(.3,1.6,.5,1) 1.3s both}
     <svg class="seal" viewBox="-120 -120 240 240" aria-hidden="true"><path id="sealp" fill="#B8892F"/><circle r="72" fill="none" stroke="#F0D58A" stroke-width="5" opacity=".7"/><path d="M-46 -6 L0 -26 L46 -6 L0 14 Z M-26 4 V24 Q0 36 26 24 V4" fill="#F0D58A"/></svg>
     <div class="acts" data-a="up">
       <a class="btn main" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Graduaci%C3%B3n%20de%20Aylin%20Gabriela%20Figueroa%20Cruz&amp;dates=20261214T180000Z%2F20261214T220000Z&amp;details=Colegio%20Roberto%20Alvarado%20Daza%20%E2%80%9CB%E2%80%9D%20%C2%B7%20Promoci%C3%B3n%202026&amp;location=Centro%20de%20Convenciones" target="_blank" rel="noopener">Agendar en mi calendario</a>
+      <a class="btn wa" id="rsvp" href="#" target="_blank" rel="noopener" hidden>Confirmar asistencia por WhatsApp</a>
       <button class="btn alt" id="copy" type="button">Copiar los datos</button>
     </div>
     <p class="note" id="note" role="status"></p>
   </div>
 </section>
 
+<style>
+.music{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:21;display:flex;align-items:center;gap:10px;height:50px;padding:0 18px 0 6px;border-radius:999px;border:2px solid var(--gold);background:color-mix(in srgb,var(--navy) 88%,transparent);color:var(--gold);font:700 14px Montserrat,sans-serif;cursor:pointer;backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
+.music .ic{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center}
+.music .ic svg{width:18px;height:18px}
+.music .eq{display:none;gap:3px;align-items:flex-end;height:16px}
+.music .eq i{display:block;width:3px;background:var(--ink);border-radius:2px;animation:eq .9s ease-in-out infinite}
+.music .eq i:nth-child(2){animation-delay:.2s}.music .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+.music[aria-pressed=true] .eq{display:flex}.music[aria-pressed=true] .pl{display:none}
+.music:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.music .lbl{white-space:nowrap}
+@media (max-width:420px){.music .lbl{display:none}.music{padding:0 6px}}
+.btn[hidden]{display:none}
+.btn.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+</style>
+<button class="music" id="music" type="button" aria-pressed="false" aria-label="Música de fondo"><span class="ic"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="lbl" id="mlbl">Música</span></button>
 <script>
 {
   const el = id => document.getElementById(id);
@@ -339,6 +393,57 @@ section.in .seal{animation:stamp .6s cubic-bezier(.3,1.6,.5,1) 1.3s both}
   };
   tick(); setInterval(tick, 1000);
 
+
+  // Confirmar asistencia por WhatsApp: escribe aquí el número con código de país (ej. 59171234567)
+  const WHATSAPP = '';
+  if (WHATSAPP) {
+    const r = el('rsvp');
+    r.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('¡Hola! Confirmo mi asistencia a la graduación de Aylin el lunes 14 de diciembre a las 2:00 p. m. en el Centro de Convenciones.');
+    r.hidden = false;
+  }
+
+  // Música de fondo original (se genera en el navegador; empieza al tocar el botón)
+  {
+    const btn = el('music'), lbl = el('mlbl');
+    let ac = null, out = null, timer = 0, nextT = 0, step = 0, on = false;
+    const hz = m => 440 * Math.pow(2, (m - 69) / 12), E = 60 / 76 / 2;
+    const chords = [[55, 59, 62], [54, 57, 62], [52, 55, 59], [48, 52, 55]];
+    const mel = [74, 71, 79, null, 78, 74, 71, null, 73, 69, 74, null, 78, 76, 74, null, 71, 67, 76, null, 74, 71, 67, null, 72, 76, 79, 81, 79, 76, 74, null];
+    const bell = (m, t) => {
+      [[1, .16], [2, .05], [3.01, .02]].forEach(([k, v]) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine'; o.frequency.value = hz(m) * k;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + 1.6);
+        o.connect(g).connect(out); o.start(t); o.stop(t + 1.7);
+      });
+    };
+    const pad = (ns, t, d) => ns.forEach(m => {
+      const o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
+      o.type = 'triangle'; o.frequency.value = hz(m - 12); f.type = 'lowpass'; f.frequency.value = 900;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + .9); g.gain.linearRampToValueAtTime(0, t + d);
+      o.connect(f).connect(g).connect(out); o.start(t); o.stop(t + d + .05);
+    });
+    const tick = () => {
+      while (nextT < ac.currentTime + 0.4) {
+        const s = step % 32;
+        if (s % 8 === 0) pad(chords[(s / 8) % 4], nextT, E * 8);
+        if (mel[s]) bell(mel[s], nextT);
+        nextT += E; step++;
+      }
+    };
+    btn.addEventListener('click', async () => {
+      try {
+        if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = 0; out.connect(ac.destination); }
+        if (ac.state === 'suspended') await ac.resume();
+        on = !on;
+        const t = ac.currentTime;
+        out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(out.gain.value, t);
+        if (on) { nextT = t + .1; tick(); timer = setInterval(tick, 120); out.gain.linearRampToValueAtTime(.8, t + 1.2); }
+        else { out.gain.linearRampToValueAtTime(0, t + .6); setTimeout(() => { if (!on) clearInterval(timer); }, 700); }
+        btn.setAttribute('aria-pressed', on); lbl.textContent = on ? 'Pausar' : 'Música';
+      } catch (e) { lbl.textContent = 'Sin audio'; }
+    });
+  }
   // Copiar los datos
   const text = 'Graduación de Aylin Gabriela Figueroa Cruz\nColegio Roberto Alvarado Daza “B” · Promoción 2026\nLunes 14 de diciembre de 2026, 2:00 p. m.\nCentro de Convenciones · Ubicación: https://maps.app.goo.gl/BD8RE6qTJjRPNYbt9\nCon cariño, sus padres: Tomás Figueroa Mamani y Marina Cruz Astoraique';
   el('copy').addEventListener('click', async () => {
