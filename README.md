@@ -4,7 +4,7 @@ Página web de invitación a la graduación de **Aylin Gabriela Figueroa Cruz**.
 
 - Colegio Roberto Alvarado Daza “B” · Promoción 2026
 - Lunes 14 de diciembre de 2026, 2:00 p. m.
-- Centro de Convenciones · [Ver en el mapa](https://maps.app.goo.gl/BD8RE6qTJjRPNYbt9)
+- Centro Internacional de Convenciones y Cultura · [Ver en el mapa](https://maps.app.goo.gl/BD8RE6qTJjRPNYbt9)
 
 ## Enlace
 
